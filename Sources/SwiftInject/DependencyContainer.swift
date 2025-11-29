@@ -26,4 +26,8 @@ public struct DependencyContainer: Sendable {
     public static func resolve<K: InjectionKey>(_ keyType: K.Type) -> K.Value {
         InjectedValues[keyType]
     }
+
+	public static func resolve<T: SelfInjectionKey>() -> T {
+		InjectedValues[T.self]
+	}
 }

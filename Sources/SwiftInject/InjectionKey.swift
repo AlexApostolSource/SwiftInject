@@ -7,7 +7,7 @@
 
 import Foundation
 
-public protocol InjectionKey: Sendable {
+public protocol InjectionKey {
     /// The associated type representing the type of the dependency injection key's value.
     associatedtype Value
     /// The default value for the dependency injection key.
@@ -15,3 +15,5 @@ public protocol InjectionKey: Sendable {
     /// Thread safety is ensured by the lock mechanism in `InjectedValues`.
     nonisolated(unsafe) static var currentValue: Self.Value { get set }
 }
+
+public protocol SelfInjectionKey: InjectionKey where Value == Self {}

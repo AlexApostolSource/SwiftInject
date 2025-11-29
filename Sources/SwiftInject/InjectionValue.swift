@@ -10,7 +10,7 @@ import Foundation
 /// Provides access to injected dependencies.
 public struct InjectedValues: @unchecked Sendable {
     /// This is only used as an accessor to the computed properties within extensions of `InjectedValues`.
-    nonisolated(unsafe) static var current = InjectedValues()
+    nonisolated(unsafe) public static var current = InjectedValues()
 
     /// Thread-safe lock for protecting access to dependency values
     static let lock = NSRecursiveLock()
@@ -22,7 +22,7 @@ public struct InjectedValues: @unchecked Sendable {
     nonisolated(unsafe) private static var registeredKeyPaths: Set<String> = []
 
     /// A static subscript for updating the `currentValue` of `InjectionKey` instances.
-    static subscript<K>(key: K.Type) -> K.Value where K: InjectionKey {
+	public static subscript<K>(key: K.Type) -> K.Value where K: InjectionKey {
         get {
             lock.withLock {
                 let keyId = ObjectIdentifier(key)
@@ -48,7 +48,7 @@ public struct InjectedValues: @unchecked Sendable {
     }
 
     /// A static subscript accessor for updating and references dependencies directly.
-    static subscript<T>(_ keyPath: WritableKeyPath<InjectedValues, T>) -> T {
+	public static subscript<T>(_ keyPath: WritableKeyPath<InjectedValues, T>) -> T {
         get {
             lock.withLock { current[keyPath: keyPath] }
         }
@@ -68,7 +68,7 @@ public struct InjectedValues: @unchecked Sendable {
     }
 
     /// Reset all dependencies to their default values (useful for testing)
-    static func reset() {
+	public static func reset() {
         lock.withLock {
             overrides.removeAll()
             registeredKeyPaths.removeAll()
