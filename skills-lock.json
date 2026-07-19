@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "skills": {
+    "author-swift-docc-docs": {
+      "source": "AlexApostolSource/AIContext",
+      "sourceType": "github",
+      "skillPath": "skills/iOS Development/author-swift-docc-docs/SKILL.md",
+      "computedHash": "4989d4a8ade837b9a4bae56617642634fa7d27e0c8eff7884986265f1f681163"
+    },
+    "software-design-philosophy": {
+      "source": "AlexApostolSource/AIContext",
+      "sourceType": "github",
+      "skillPath": "skills/iOS Development/software-design-philosophy/SKILL.md",
+      "computedHash": "ddf7854f13b221d4d75e0f5ee1354d6388b1210bc6a801f58c0a2a3f462f8282"
+    },
+    "swift-api-design-guidelines-skill": {
+      "source": "AlexApostolSource/AIContext",
+      "sourceType": "github",
+      "skillPath": "skills/iOS Development/swift-api-design-guidelines-skill/SKILL.md",
+      "computedHash": "8046b251f2e62d547c5e52656f76e7c58a38120b05a9959a285b5d43da5cbfd2"
+    },
+    "swift-testing-pro": {
+      "source": "AlexApostolSource/AIContext",
+      "sourceType": "github",
+      "skillPath": "skills/iOS Development/swift-testing-pro/SKILL.md",
+      "computedHash": "c03b46448a7a9573a0bcbe0138f2053554de1df49c796538209eb33c1c196a3a"
+    },
+    "swiftui-pro": {
+      "source": "AlexApostolSource/AIContext",
+      "sourceType": "github",
+      "skillPath": "skills/iOS Development/swiftui-pro/SKILL.md",
+      "computedHash": "d759cddfeef6526c0309eec57f56bd12659ebb682bba3b3808104116b9c36db9"
+    },
+    "writing-for-interfaces": {
+      "source": "AlexApostolSource/AIContext",
+      "sourceType": "github",
+      "skillPath": "skills/iOS Development/writing-for-interfaces/SKILL.md",
+      "computedHash": "10a96727d78c87a8dfdcaf320a911a9ddb65796b3f1068ebb4a2a2ef858af70b"
+    }
+  }
+}
