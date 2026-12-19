@@ -14,13 +14,12 @@ SwiftInject is a lightweight and powerful dependency injection framework designe
 - 📱 **iOS & macOS**: Full support for Apple platforms
 - 🧪 **Testing**: Built with testability in mind
 - 🔒 **Thread-safe**: Safe for concurrent access
-- 🎨 **Two registration styles**: KeyPath-based and InjectionKey-based
+- 🎨 **Three registration styles**: KeyPath, InjectionKey and SelfInjectionKey
 
 ## Requirements
 
-- iOS 13.0+ / macOS 10.15+
-- Swift 5.0+
-- Xcode 12.0+
+- iOS 15, macOS 11, tvOS 15 or watchOS 9
+- Swift 6.3 or later
 
 ## Installation
 
@@ -30,7 +29,7 @@ Add SwiftInject to your project via Swift Package Manager by adding the followin
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/AlexApostolSource/SwiftInject.git", from: "1.0.0")
+    .package(url: "https://github.com/AlexApostolSource/SwiftInject.git", from: "2.1.0")
 ]
 ```
 
@@ -57,7 +56,11 @@ class APIServiceImpl: APIService {
     }
 }
 
-// 2. Extend InjectedValues with your dependencies
+// 2. Create a key with the default value, and expose it in InjectedValues
+struct APIServiceKey: InjectionKey {
+    nonisolated(unsafe) static var currentValue: APIService = APIServiceImpl()
+}
+
 extension InjectedValues {
     var apiService: APIService {
         get { Self[APIServiceKey.self] }
@@ -65,7 +68,7 @@ extension InjectedValues {
     }
 }
 
-// 3. Register dependencies using static methods
+// 3. Optionally, replace the default once, at launch
 DependencyContainer.register(\.apiService, APIServiceImpl())
 
 // 4. Use with property wrapper
@@ -84,7 +87,7 @@ class ViewModel {
 ```swift
 // 1. Create an InjectionKey
 struct APIServiceKey: InjectionKey {
-    static var currentValue: APIService = MockAPIService()
+    nonisolated(unsafe) static var currentValue: APIService = APIServiceImpl()
 }
 
 // 2. Register using the key directly
@@ -92,6 +95,23 @@ DependencyContainer.register(APIServiceKey.self, APIServiceImpl())
 
 // 3. Resolve when needed
 let service = DependencyContainer.resolve(APIServiceKey.self)
+```
+
+### Using SelfInjectionKey
+
+When a type has a single implementation, it can be its own key. You don't need a separate key or an `InjectedValues` extension:
+
+```swift
+struct Settings: SelfInjectionKey {
+    nonisolated(unsafe) static var currentValue = Settings(environment: "production")
+    let environment: String
+}
+
+// The type annotation selects the dependency
+let settings: Settings = DependencyContainer.resolve()
+
+// Replace it like any other key
+DependencyContainer.register(Settings.self, Settings(environment: "staging"))
 ```
 
 ## Advanced Usage
@@ -156,7 +176,7 @@ Create keys for your dependencies:
 
 ```swift
 struct NetworkServiceKey: InjectionKey {
-    static var currentValue: NetworkService = DefaultNetworkService()
+    nonisolated(unsafe) static var currentValue: NetworkService = DefaultNetworkService()
 }
 
 struct ConfigKey: InjectionKey {
@@ -194,6 +214,7 @@ static func register<K: InjectionKey>(_ keyType: K.Type, _ instance: K.Value)
 // Resolution methods  
 static func resolve<T>(_ keyPath: WritableKeyPath<InjectedValues, T>) -> T
 static func resolve<K: InjectionKey>(_ keyType: K.Type) -> K.Value
+static func resolve<T: SelfInjectionKey>() -> T
 
 // Testing support
 static func reset() // Resets all dependencies to defaults
@@ -207,7 +228,7 @@ static func reset() // Resets all dependencies to defaults
 
 ## Thread Safety
 
-SwiftInject is designed to be thread-safe with internal locking mechanisms that protect against concurrent access during registration and resolution.
+A lock protects registration and resolution. It does not protect the dependencies themselves: if you share a mutable object, make it thread-safe.
 
 ## Best Practices
 

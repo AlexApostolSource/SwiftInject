@@ -39,6 +39,12 @@ private struct TimeoutKey: InjectionKey {
     nonisolated(unsafe) static var currentValue: TimeInterval = 30.0
 }
 
+/// A type that acts as its own key.
+private struct Settings: SelfInjectionKey {
+    nonisolated(unsafe) static var currentValue = Settings(environment: "production")
+    let environment: String
+}
+
 // MARK: - InjectedValues Extensions for DependencyContainer Tests
 
 extension InjectedValues {
@@ -193,6 +199,20 @@ final class DependencyContainerTests: XCTestCase {
 
         // Then: Should return registered value
         XCTAssertEqual(config, customConfig)
+    }
+
+    func test_resolveSelfKey_whenNotRegistered_shouldReturnDefaultValue() {
+        let settings: Settings = DependencyContainer.resolve()
+
+        XCTAssertEqual(settings.environment, "production")
+    }
+
+    func test_resolveSelfKey_whenRegistered_shouldReturnRegisteredValue() {
+        DependencyContainer.register(Settings.self, Settings(environment: "staging"))
+
+        let settings: Settings = DependencyContainer.resolve()
+
+        XCTAssertEqual(settings.environment, "staging")
     }
 
     // MARK: - Reset Tests
